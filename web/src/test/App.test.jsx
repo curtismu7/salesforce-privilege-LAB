@@ -258,7 +258,7 @@ describe("fix pass: no label chips anywhere and a toggle that is never silent", 
   it("the Support P1 intro is shown only on the Support P1 page; every other page has its own one line (or none)", async () => {
     const user = await h.mount();
     const support = text("head-intro");
-    expect(support).toMatch(/^Support P1: a support engineer starts with no access/);
+    expect(support).toMatch(/^Support P1: a support engineer at AirGuard Airlines starts with no access/);
     for (const p of ["Scenarios", "Connect", "Link", "Grant and revoke", "Diagram"]) {
       await nav(user, p);
       const intro = text("head-intro");

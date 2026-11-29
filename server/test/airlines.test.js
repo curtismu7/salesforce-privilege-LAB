@@ -66,6 +66,13 @@ test('the airline pack defines exactly the tokens the story and scenarios use; a
   assert.deepEqual(Object.keys(VERTICALS.airlines).sort(), Object.keys(VERTICALS.finance).sort());
 });
 
+test('the story intro (the first line of the default page) names the customer; a non-airline pack names its own brand', () => {
+  assert.match(buildStory(DEFAULT_CAST, 'airlines').intro, /^Support P1: a support engineer at AirGuard Airlines starts with no access/);
+  const fin = buildStory(VERTICALS.finance, 'finance').intro;
+  assert.match(fin, /^Support P1: a support engineer at Fabrikam Bank starts with no access/);
+  assert.ok(!fin.includes('AirGuard'));
+});
+
 test('a fresh server answers as AirGuard Airlines; an explicit finance choice still gives Fabrikam Bank', async () => {
   await withServer(async (url) => {
     const s = await (await get(url, '/api/story')).json();
