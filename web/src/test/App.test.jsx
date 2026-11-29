@@ -13,8 +13,8 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
     const user = await h.mount();
     const modal = await screen.findByTestId("mode-modal");
     expect(modal).toHaveAttribute("data-mode", "mock");
-    expect(modal.textContent).toBe(`MOCK${BANNER}Got it`);
-    expect(MODE_LINES.mock).toBe(BANNER);
+    expect(modal.textContent).toBe(`MOCK${MODE_LINES.mock}Got it`);
+    expect(MODE_LINES.mock).toBe(`${BANNER} Nothing here contacts a Salesforce org or a Privilege tenant.`);
     await user.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).toBeNull();
     for (const p of PAGES) {
@@ -22,6 +22,7 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
       expect(screen.queryByTestId("banner"), p).toBeNull();
       expect(document.querySelector("main > .banner"), p).toBeNull();
       expect(screen.queryByTestId("mode-modal"), p).toBeNull(); // dismissed once for the session
+      expect(screen.getByTestId("claim-label"), p).toHaveTextContent(BANNER); // the claim stays on the page after Got it
     }
   });
 
@@ -181,12 +182,14 @@ describe("rule 19: the Mock / Real toggle", () => {
     expect(pressed("mode-real")).toBe("true");
     expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "real");
     expect(text("mode-modal")).toMatch(/^REALRead-only, owner-run/);
+    expect(text("mode-modal")).toMatch(/only a confirmed read on the Real page.*Privilege is not called.*every other page stays simulated/); // what Real is, and what stays simulated
+    expect(screen.queryByTestId("claim-label")).toBeNull(); // the Mock claim is not shown in Real
     const before = h.lab.calls.length;
     await user.click(screen.getByTestId("mode-mock"));
     await waitFor(() => expect(pressed("mode-mock")).toBe("true"));
     expect(pressed("mode-real")).toBe("false");
     await waitFor(() => expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "mock")); // the mode changed: MOCK shows
-    expect(text("mode-modal")).toBe(`MOCK${BANNER}Got it`);
+    expect(text("mode-modal")).toBe(`MOCK${MODE_LINES.mock}Got it`);
     let after = h.lab.calls.slice(before);
     expect(after.find((c) => c.path === "/api/mode" && c.method === "POST").body).toEqual({ source: "mock" });
     for (const p of ["/api/info", "/api/story", "/api/state"]) expect(after.some((c) => c.path === p), p).toBe(true);

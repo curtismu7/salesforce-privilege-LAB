@@ -26,11 +26,14 @@ export const PAGES = [
   { id: "diagram", label: "Diagram", View: DiagramPage },
   { id: "real", label: "Real", View: RealPage },
 ];
-// Real-or-mock modal (shared mode-modal): it replaces the simulation banner, the lab's one honesty text. The words are the old banner's, moved here
-// (the server's story.banner stays, tests pin it). The modal stays off until the mode is known, so it never claims one before it knows.
+// Real-or-mock modal (shared mode-modal): it replaces the simulation banner, the lab's one honesty text. The MOCK claim is the old banner's sentence
+// (the server's story.banner stays, tests pin it); it also stays on the page after "Got it" (MOCK_CLAIM, shown above the page in Mock). The REAL line says
+// what Real does here and what it does not: it is only the one confirmed read of one Salesforce org (Privilege is not called), and every other page stays
+// simulated. The modal shows nothing (mode null) until the mode is known, so it never claims one before it knows.
+export const MOCK_CLAIM = "Simulated: every behaviour shown was recorded in one real Privilege and Salesforce run.";
 export const MODE_LINES = {
-  mock: "Simulated: every behaviour shown was recorded in one real Privilege and Salesforce run.",
-  real: "Read-only, owner-run: one sign-in (a signed JWT, RS256) to the one Salesforce origin named in this lab's own .env, then a list of that org's permission sets and users. Nothing is granted, changed or deleted, and the private key is write-only and never shown or logged.",
+  mock: `${MOCK_CLAIM} Nothing here contacts a Salesforce org or a Privilege tenant.`,
+  real: "Read-only, owner-run: choosing Real contacts nothing; only a confirmed read on the Real page signs in (a signed JWT, RS256) to the one Salesforce origin named in this lab's own .env and reads up to 200 permission sets and 200 standard users, whose names, usernames and emails then show on screen. Privilege is not called and nothing is granted, changed or deleted; every other page stays simulated. The private key is write-only and never shown or logged.",
 };
 // Which talk-track items the presenter sees on each page (ids from the story's talkTrack). The Support P1 page shows the beat the world is in.
 const PRESENTER_TALK = { scenarios: ["beat-1", "beat-2", "beat-3"], connect: ["connect"], link: ["link"], grant: ["grant"], diagram: ["grant"], real: [] };
@@ -112,6 +115,7 @@ export default function App() {
         </TopMenu>
       </header>
       <main className="page">
+        {source === "mock" && <p className="muted" data-testid="claim-label">{MOCK_CLAIM}</p>}
         {lab.modeError && <p className="field-error" role="alert" data-testid="mode-error-banner">{lab.modeError}</p>}
         {lab.error && (
           <div className="field-error" role="alert" data-testid="load-error">
@@ -126,7 +130,7 @@ export default function App() {
           {lab.error && !story ? null : !story || !info ? <p className="muted" role="status">Loading...</p> : <View key={`${page}-${lab.epoch}`} lab={lab} />}
         </div>
       </main>
-      <ModeModal mode={source === "real" ? "real" : "mock"} lines={MODE_LINES} suppress={!source} storageKey="sfp-mode" />
+      <ModeModal mode={source ? (source === "real" ? "real" : "mock") : null} lines={MODE_LINES} suppress={!source} storageKey="sfp-mode" />
       <TalkTrackDialog isOpen={talkOpen} onClose={() => setTalkOpen(false)} talk={story?.talkTrack ?? []} />
     </div>
   );
