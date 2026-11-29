@@ -104,7 +104,7 @@ Fast-forward the shared checkouts (only if nothing tracked is modified), recreat
 
 `https://local.ping-devops.com:8443/salesforce-privilege-lab/`
 
-with the shelf card green and linking there. Check `GET /api/info` before and after the rebuild reports the same `source` and `realAvailable` (rule 26). Verify by content (the page's mode modal or claim line and a scenario run), not by a 200. If the owner has a Real `.env`, it is theirs to check.
+with the shelf card green and linking there. Check `GET /api/info` before and after the rebuild reports the same `source` and `realAvailable` (rule 26). Verify by content (the page's mode modal and a scenario run), not by a 200. If the owner has a Real `.env`, it is theirs to check.
 
 ## 6. Board row
 

@@ -22,7 +22,7 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
       expect(screen.queryByTestId("banner"), p).toBeNull();
       expect(document.querySelector("main > .banner"), p).toBeNull();
       expect(screen.queryByTestId("mode-modal"), p).toBeNull(); // dismissed once for the session
-      expect(screen.getByTestId("claim-label"), p).toHaveTextContent(BANNER); // the claim stays on the page after Got it
+      expect(screen.queryByTestId("claim-label"), p).toBeNull(); // modal only: no persistent claim line after Got it
     }
   });
 
@@ -185,7 +185,6 @@ describe("rule 19: the Mock / Real toggle", () => {
     expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "real");
     expect(text("mode-modal")).toMatch(/^REALChoosing Real contacts nothing/);
     expect(text("mode-modal")).toMatch(/Only a confirmed read on the Real page.*Privilege is not called.*every other page is read-only/); // what Real is, and what else is read-only
-    expect(screen.queryByTestId("claim-label")).toBeNull(); // the Mock claim is not shown in Real
     const before = h.lab.calls.length;
     await user.click(screen.getByTestId("mode-mock"));
     await waitFor(() => expect(pressed("mode-mock")).toBe("true"));

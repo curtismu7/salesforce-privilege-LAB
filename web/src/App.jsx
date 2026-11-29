@@ -27,7 +27,7 @@ export const PAGES = [
   { id: "real", label: "Real", View: RealPage },
 ];
 // Real-or-mock modal (shared mode-modal): it replaces the simulation banner. The MOCK claim is the old banner's sentence
-// (the server's story.banner stays, tests pin it); it also stays on the page after "Got it" (MOCK_CLAIM, shown above the page in Mock). The REAL line says
+// (the server's story.banner stays, tests pin it). The modal is the only place it appears (no persistent line on the page after "Got it"). The REAL line says
 // what Real does here and what it does not: it is only the one confirmed read of one Salesforce org (Privilege is not called), and every other page is
 // read-only (the pages that act show a notice, Scenarios cannot run, the server refuses mock writes with 409). The modal shows nothing (mode null) until the mode is known, so it never claims one before it knows.
 export const MOCK_CLAIM = "Simulated: every behaviour shown was recorded in one real Privilege and Salesforce run.";
@@ -115,7 +115,6 @@ export default function App() {
         </TopMenu>
       </header>
       <main className="page">
-        {source === "mock" && <p className="muted" data-testid="claim-label">{MOCK_CLAIM}</p>}
         {lab.modeError && <p className="field-error" role="alert" data-testid="mode-error-banner">{lab.modeError}</p>}
         {lab.error && (
           <div className="field-error" role="alert" data-testid="load-error">
