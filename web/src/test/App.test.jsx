@@ -30,8 +30,9 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
     let release;
     const gate = new Promise((r) => { release = r; });
     await h.mount({ real: fakeReal(), loaded: false, overrides: { "/api/info": (init, u, pass) => gate.then(pass) } });
-    await new Promise((r) => setTimeout(r, 150));
-    expect(screen.queryByTestId("mode-modal")).toBeNull(); // /api/info is held
+    // /api/info is held: wait until the lab has asked for it, then check the modal is still off.
+    await waitFor(() => expect(h.lab.calls.some((c) => c.path === "/api/info")).toBe(true));
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
     release();
     const modal = await screen.findByTestId("mode-modal");
     expect(modal).toHaveAttribute("data-mode", "real");
@@ -39,7 +40,7 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
     expect(modal.textContent).toContain(MODE_LINES.real);
   });
 
-  it("the modal dismissed for Mock comes back as REAL when the visitor switches to Real, and a reload in the same session shows nothing", async () => {
+  it("each mode's modal is dismissed once per session: after Got it for REAL and for MOCK, switching back to Real shows nothing", async () => {
     const user = await h.mount({ real: fakeReal() });
     expect((await screen.findByTestId("mode-modal")).getAttribute("data-mode")).toBe("real");
     await user.click(screen.getByTestId("mode-modal-ok"));
@@ -53,15 +54,16 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
 
   it("keeps no banner in presenter mode and shows the talk-track lines for the page", async () => {
     const user = await h.mount();
+    await user.click(await screen.findByTestId("mode-modal-ok")); // the open modal owns the keyboard, so the page keys are tested after Got it
     await nav(user, "Link");
     await user.click(screen.getByTestId("presenter"));
     expect(screen.queryByTestId("banner")).toBeNull();
     expect(screen.getByTestId("presenter-say")).toHaveTextContent(/email is the key/i);
     expect(screen.getByTestId("presenter")).toHaveAttribute("aria-pressed", "true");
     // the key P toggles and Escape leaves
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "Escape" });
     await waitFor(() => expect(screen.queryByTestId("presenter-say")).toBeNull());
-    fireEvent.keyDown(window, { key: "p" });
+    fireEvent.keyDown(document.body, { key: "p" });
     expect(screen.getByTestId("presenter")).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByTestId("banner")).toBeNull();
   });
@@ -181,8 +183,8 @@ describe("rule 19: the Mock / Real toggle", () => {
     const user = await h.mount({ real: fakeReal() });
     expect(pressed("mode-real")).toBe("true");
     expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "real");
-    expect(text("mode-modal")).toMatch(/^REALRead-only, owner-run/);
-    expect(text("mode-modal")).toMatch(/only a confirmed read on the Real page.*Privilege is not called.*every other page stays simulated/); // what Real is, and what stays simulated
+    expect(text("mode-modal")).toMatch(/^REALChoosing Real contacts nothing/);
+    expect(text("mode-modal")).toMatch(/Only a confirmed read on the Real page.*Privilege is not called.*every other page is read-only/); // what Real is, and what else is read-only
     expect(screen.queryByTestId("claim-label")).toBeNull(); // the Mock claim is not shown in Real
     const before = h.lab.calls.length;
     await user.click(screen.getByTestId("mode-mock"));

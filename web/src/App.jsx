@@ -26,14 +26,14 @@ export const PAGES = [
   { id: "diagram", label: "Diagram", View: DiagramPage },
   { id: "real", label: "Real", View: RealPage },
 ];
-// Real-or-mock modal (shared mode-modal): it replaces the simulation banner, the lab's one honesty text. The MOCK claim is the old banner's sentence
+// Real-or-mock modal (shared mode-modal): it replaces the simulation banner. The MOCK claim is the old banner's sentence
 // (the server's story.banner stays, tests pin it); it also stays on the page after "Got it" (MOCK_CLAIM, shown above the page in Mock). The REAL line says
-// what Real does here and what it does not: it is only the one confirmed read of one Salesforce org (Privilege is not called), and every other page stays
-// simulated. The modal shows nothing (mode null) until the mode is known, so it never claims one before it knows.
+// what Real does here and what it does not: it is only the one confirmed read of one Salesforce org (Privilege is not called), and every other page is
+// read-only (the pages that act show a notice, Scenarios cannot run, the server refuses mock writes with 409). The modal shows nothing (mode null) until the mode is known, so it never claims one before it knows.
 export const MOCK_CLAIM = "Simulated: every behaviour shown was recorded in one real Privilege and Salesforce run.";
 export const MODE_LINES = {
   mock: `${MOCK_CLAIM} Nothing here contacts a Salesforce org or a Privilege tenant.`,
-  real: "Read-only, owner-run: choosing Real contacts nothing; only a confirmed read on the Real page signs in (a signed JWT, RS256) to the one Salesforce origin named in this lab's own .env and reads up to 200 permission sets and 200 standard users, whose names, usernames and emails then show on screen. Privilege is not called and nothing is granted, changed or deleted; every other page stays simulated. The private key is write-only and never shown or logged.",
+  real: "Choosing Real contacts nothing. Only a confirmed read on the Real page signs in to the one Salesforce org in your .env and shows up to 200 permission sets and 200 standard users (names, usernames, emails); Privilege is not called, and every other page is read-only.",
 };
 // Which talk-track items the presenter sees on each page (ids from the story's talkTrack). The Support P1 page shows the beat the world is in.
 const PRESENTER_TALK = { scenarios: ["beat-1", "beat-2", "beat-3"], connect: ["connect"], link: ["link"], grant: ["grant"], diagram: ["grant"], real: [] };

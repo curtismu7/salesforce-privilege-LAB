@@ -6,7 +6,7 @@ export const GUIDE_SOURCE = 'docs/setup-guide.md (one real Privilege and Salesfo
 
 export const INTRO = 'Support P1: a support engineer starts with no access to Salesforce Cases, asks for access for the job, works the P1, and the access ends and leaves a receipt. The other pages show how Privilege is connected to the org, how a person is linked, and what a grant and a revoke look like. Everything runs against a mock org in this process.';
 
-// The ONLY honesty text in the lab (Mock). Real mode has its own banner: it says what the read does.
+// The Mock honesty sentence. The page now shows it through the Real-or-mock modal (web/src/App.jsx MODE_LINES) and no longer reads this field; BANNER.real below is the old Real banner, kept because server tests pin it.
 export const BANNER = {
   mock: 'Simulated: every behaviour shown was recorded in one real Privilege and Salesforce run.',
   real: 'REAL mode: read-only. One sign-in (a signed JWT, RS256) to the one Salesforce origin named in this lab\'s own .env, then a list of that org\'s permission sets and users. Nothing is granted, changed or deleted. Owner-run only; the private key is write-only and is never shown or logged.',
