@@ -121,6 +121,7 @@ describe("Diagram page (rules 5 and 17)", () => {
   it("a box is a keyboard button: Tab to it, Enter opens its details, Enter again closes them; a pan hint is in the page", async () => {
     const user = await h.mount({ page: "diagram" });
     await screen.findByTestId("pattern-canvas");
+    await user.click(screen.getByTestId("mode-modal-ok")); // an open modal swallows keys (Enter, Space): dismiss it first
     expect(screen.getByTestId("pan-hint")).toHaveTextContent(/drag the background sideways to pan/);
     const box = screen.getByTestId("pat-node-priv");
     expect(box).toHaveAttribute("role", "button"); expect(box).toHaveAttribute("tabindex", "0");
