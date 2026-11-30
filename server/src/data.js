@@ -4,7 +4,7 @@
 export const TITLE = 'Salesforce Privilege LAB';
 export const GUIDE_SOURCE = 'docs/setup-guide.md (one real Privilege and Salesforce setup and run)';
 
-export const INTRO = 'Support P1: a support engineer starts with no access to Salesforce Cases, asks for access for the job, works the P1, and the access ends and leaves a receipt. The other pages show how Privilege is connected to the org, how a person is linked, and what a grant and a revoke look like. Everything runs against a mock org in this process.';
+export const INTRO = 'Support P1: a support engineer at {{castBrand}} starts with no access to Salesforce Cases, asks for access for the job, works the P1, and the access ends and leaves a receipt. The other pages show how Privilege is connected to the org, how a person is linked, and what a grant and a revoke look like. Everything runs against a mock org in this process.';
 
 // The Mock honesty sentence. The page now shows it through the Real-or-mock modal (web/src/App.jsx MODE_LINES) and no longer reads this field; BANNER.real below is the old Real banner, kept because server tests pin it.
 export const BANNER = {
