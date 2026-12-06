@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { VERTICALS } from "../../../server/src/cast.js";
+import { AIRLINE } from "../../../server/src/brand/airlineBrand.js";
 import { screen, text, useLabHarness, waitFor, within } from "./util.jsx";
 
 const h = useLabHarness();
@@ -97,8 +98,8 @@ describe("Link page", () => {
     await screen.findByTestId("salesforce-users");
     const name = "<img src=x onerror=alert(1)> ‮reversed​";
     await user.type(screen.getByTestId("nu-name"), "<img src=x onerror=alert(1)> ‮reversed", { skipAutoClose: true });
-    await user.type(screen.getByTestId("nu-email"), "x@airguard.example");
-    await user.type(screen.getByTestId("nu-username"), "hostile@airguard-dev-ed.example");
+    await user.type(screen.getByTestId("nu-email"), `x@${AIRLINE.emailDomain}`);
+    await user.type(screen.getByTestId("nu-username"), `hostile@${AIRLINE.host}-dev-ed.example`);
     await user.click(screen.getByTestId("create-user"));
     const row = await screen.findByTestId("sfu-sfu-4");
     expect(row.textContent).toContain("<img src=x onerror=alert(1)>");

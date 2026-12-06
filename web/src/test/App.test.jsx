@@ -3,6 +3,7 @@ import { fireEvent } from "@testing-library/react";
 import { REAL_HOST, fakeReal, jsonResponse } from "./harness.js";
 import { LABEL_TEXT, nav, screen, text, useLabHarness, userEvent, waitFor, within } from "./util.jsx";
 import { MODE_LINES } from "../App.jsx";
+import { AIRLINE, findRetiredNames } from "../../../server/src/brand/airlineBrand.js";
 
 const h = useLabHarness();
 const PAGES = ["Support P1", "Scenarios", "Connect", "Link", "Grant and revoke", "Diagram", "Real"];
@@ -104,12 +105,13 @@ describe("shell: Real-or-mock modal, header, presenter, talk track", () => {
     expect(screen.getByTestId("mode")).toHaveTextContent("Mock");
   });
 
-  it("a fresh load is the airlines vertical: AirGuard Airlines on Connect, no earlier brand anywhere on the page", async () => {
+  it("a fresh load is the airlines vertical: the shared airline brand on Connect, no earlier brand anywhere on the page", async () => {
     const user = await h.mount();
     expect(screen.getByTestId("vertical-select")).toHaveValue("airlines");
     await nav(user, "Connect");
-    await waitFor(() => expect(document.querySelector("main").textContent).toContain("AirGuard Airlines Privilege"));
+    await waitFor(() => expect(document.querySelector("main").textContent).toContain(`${AIRLINE.shortName} Privilege`));
     expect(document.body.textContent).not.toMatch(/Fabrikam|Contoso|Northwind|Meridian|Skyline|Harbor|Vellum/);
+    expect(findRetiredNames(document.body.textContent)).toEqual([]);
   });
 
   it("switches the vertical pack and the cast follows", async () => {
@@ -295,7 +297,8 @@ describe("fix pass: no label chips anywhere and a toggle that is never silent", 
   it("the Support P1 intro is shown only on the Support P1 page; every other page has its own one line (or none)", async () => {
     const user = await h.mount();
     const support = text("head-intro");
-    expect(support).toMatch(/^Support P1: a support engineer at AirGuard Airlines starts with no access/);
+    expect(support.startsWith(`Support P1: a support engineer at ${AIRLINE.name} starts with no access`)).toBe(true);
+    expect(findRetiredNames(document.body.textContent)).toEqual([]);
     for (const p of ["Scenarios", "Connect", "Link", "Grant and revoke", "Diagram"]) {
       await nav(user, p);
       const intro = text("head-intro");
