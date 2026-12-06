@@ -5,19 +5,22 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { scanHosts } from './safety.js';
+import { AIRLINE } from './brand/airlineBrand.js';
 
 const TOKEN = /\{\{(\w+)\}\}/g;
 const MAX_CAST = 40;
 
 // The shape every pack fills. Emails are the Privilege and Salesforce match key, so they are written whole (never composed from parts).
+// `label` names the connected app and the Privilege app ("<short name> Salesforce"); it defaults to the brand, and the airline pack uses the short name.
 const pack = (o) => {
+  const label = o.label || o.brand;
   // Every fictional person has an email on the org's own .example host, built from the local part. Never composed from real names or domains.
   const em = (local) => `${local}@${o.org}.example`;
   const un = (local) => `${local}@${o.org}-dev-ed.example`;
   return {
     // the one Salesforce org
     castBrand: o.brand, castOrg: o.org, castOrgHost: `${o.org}-dev-ed.develop.my.salesforce.example`, castLoginUrl: `https://${o.org}-dev-ed.develop.my.salesforce.example`,
-    castAppName: `${o.brand} Salesforce`, castEccName: `${o.brand} Privilege`,
+    castAppName: `${label} Salesforce`, castEccName: `${label} Privilege`,
     // the org admin: the user Privilege signs in as (a Salesforce-licensed System Administrator)
     castAdminName: o.admin[0], castAdminEmail: em(o.admin[1]), castAdminUsername: un(o.admin[1]),
     // A: the support engineer: a person whose email is unique in Privilege, who has a Salesforce user on the Minimum Access profile
@@ -42,7 +45,7 @@ const pack = (o) => {
 
 export const VERTICALS = {
   airlines: pack({
-    brand: 'AirGuard Airlines', org: 'airguard', admin: ['Priya Nair', 'priya.nair'], a: ['Emma Hartley', 'emma.hartley'],
+    brand: AIRLINE.name, label: AIRLINE.shortName, org: AIRLINE.host, admin: ['Priya Nair', 'priya.nair'], a: ['Emma Hartley', 'emma.hartley'],
     d1: ['Noah Reyes', 'noah.reyes'], d2: ['Noah Reyes (contractor)', 'noah.reyes'], c: ['Grace Okafor', 'grace.okafor'],
     f: ['Dana Olsen', 'dana.olsen', 'dana.olsen.sf'], cases: [['Check-in kiosks are down at the main terminal', 'Terminal Operations'], ['Booking engine times out at peak sales', 'Reservations Desk'], ['Loyalty points are missing after a flight', 'Gold-tier Members']], licensedSet: 'Service Cloud Einstein', otherSet: 'Community Moderator',
   }),

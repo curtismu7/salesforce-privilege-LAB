@@ -6,7 +6,7 @@
 
 ## Beat 1: no access
 
-Emma Hartley is a support engineer at AirGuard Airlines with the Minimum Access profile and nothing else. Open Cases in the mock Salesforce: "You don't have access to Cases" (the lab's mock wording). No case titles, no counts. Case Read Access is the lab's example permission set, with the same mechanics as the guide's Account Read Access. Nobody has to remember to take anything away, because nothing was given.
+Emma Hartley is a support engineer at PingAir Airlines with the Minimum Access profile and nothing else. Open Cases in the mock Salesforce: "You don't have access to Cases" (the lab's mock wording). No case titles, no counts. Case Read Access is the lab's example permission set, with the same mechanics as the guide's Account Read Access. Nobody has to remember to take anything away, because nothing was given.
 
 ## Beat 2: access for the job
 
